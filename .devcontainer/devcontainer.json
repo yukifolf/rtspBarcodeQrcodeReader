@@ -1,0 +1,21 @@
+{
+  "name": "Go + OpenCV DevContainer",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",             // go up one level (adjust to your project layout)
+    "args": { "VARIANT": "1.24" }
+  },
+  "customizations": {
+    "jetbrains": {
+      "backend": "GoLand"
+    },
+    "vscode": {
+      "settings": {
+        "go.useLanguageServer": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "forwardPorts": [8080],
+  "remoteUser": "vscode"
+}

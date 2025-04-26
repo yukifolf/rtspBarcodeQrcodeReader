@@ -1,0 +1,20 @@
+services:
+  barcode-reader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: barcode_reader_app
+    ports:
+      - "8080:8080"     # expose your HTTP server for ONVIF notifications
+    environment:
+      - TZ=UTC          # optional: set timezone
+    restart: unless-stopped
+    networks:
+      - barcode-net
+    volumes:
+      - ./config.json:/app/config.json
+      - ./appLogs.txt:/app/appLogs.txt
+
+networks:
+  barcode-net:
+    driver: bridge
